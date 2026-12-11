@@ -1,3 +1,4 @@
+from updater import update_status
 import pandas as pd
 import random
 import os
@@ -6,9 +7,19 @@ import os
 path = "games.csv"
 
 def rand_selection(df):
-    selection = random.randint(0,len(df)-1)
-    print(f"Your game is: {df.iloc[selection]['name']}")
+    
+    available_games = df[
+        ~df["status"].str.casefold().isin(["finished", "playing"])
+    ]
+    if available_games.empty:
+        print("No eligible games found!")
+        return
 
+    selection = random.randint(0,len(available_games)-1)
+    
+    print(f"Your game is: {available_games.iloc[selection]['name']}")
+
+    df = update_status(path,available_games.iloc[selection]['name'],df,"Playing")
 
 
 def main():

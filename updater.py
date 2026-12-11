@@ -1,18 +1,16 @@
 
 import pandas as pd
 
-
-def update_status(path: str, name: str, df: pd.DataFrame) -> pd.DataFrame:
+def update_status(path: str, name: str, df: pd.DataFrame, status: str ="Finished",) -> pd.DataFrame:
     matches = df["name"].str.casefold() == name.casefold()
 
     if not matches.any():
         print("Game not found.")
         return df
 
-    new_status = input("Enter new status: ")
-    df.loc[matches, "status"] = new_status
-
+    df.loc[matches, "status"] = status
     df.to_csv(path, index=False)
+
     return df
 
 
