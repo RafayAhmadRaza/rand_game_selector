@@ -1,5 +1,6 @@
+from fastapi import HTTPException
 import pandas as pd
-from typing import TypedDict
+from typing_extensions import TypedDict
 import os
 
 class Game(TypedDict):
@@ -19,8 +20,11 @@ def create_csv(path:str)->pd.DataFrame:
 def insert_csv(path:str,df:pd.DataFrame,game:Game)->pd.DataFrame:
     new = pd.DataFrame([game])
     if game["name"].casefold() in df["name"].str.casefold().values:
-        print("Game already in csv")
-        return df
+        raise HTTPException(
+        status_code=409,
+        detail="Game already in CSV"
+    )
+
     else:
         df = pd.concat([df,new],ignore_index=True)
         df.to_csv(path,index=False)

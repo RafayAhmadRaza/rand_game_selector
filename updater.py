@@ -1,18 +1,26 @@
 
+from fastapi import HTTPException
 import pandas as pd
 
-def update_status(path: str, name: str, df: pd.DataFrame, status: str ="Finished",) -> pd.DataFrame:
+def update_status(path: str, name: str, df: pd.DataFrame, status: str ="Finished",):
     matches = df["name"].str.casefold() == name.casefold()
-
     if not matches.any():
-        print("Game not found.")
+        raise HTTPException(
+            status_code=404,
+            detail="Game does not exist"
+        )
+    if status.upper() == "PLAYING" or status.upper() == "UNPLAYED" or status.upper() == "FINISHED":
+
+
+        df.loc[matches, "status"] = status.capitalize()
+        df.to_csv(path, index=False)
+
         return df
-
-    df.loc[matches, "status"] = status
-    df.to_csv(path, index=False)
-
-    return df
-
+    else:
+        raise HTTPException(
+            status_code = 400,
+            detail="Invalid game status"
+        )
 
 def main():
     path = "games.csv"

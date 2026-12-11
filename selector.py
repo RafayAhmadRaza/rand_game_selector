@@ -7,20 +7,21 @@ import os
 path = "games.csv"
 
 def rand_selection(df):
-    
+    if df.empty:
+        return 404
     available_games = df[
         ~df["status"].str.casefold().isin(["finished", "playing"])
     ]
     if available_games.empty:
-        print("No eligible games found!")
-        return
+        return "No eligible games found!"
+        
 
     selection = random.randint(0,len(available_games)-1)
     
-    print(f"Your game is: {available_games.iloc[selection]['name']}")
 
     df = update_status(path,available_games.iloc[selection]['name'],df,"Playing")
 
+    return available_games.iloc[selection]['name']
 
 def main():
     try:

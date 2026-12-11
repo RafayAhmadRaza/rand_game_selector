@@ -1,5 +1,8 @@
+from insertor import create_csv,insert_csv, Game
+from selector import rand_selection
+from updater import update_status
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 path = 'games.csv'
 app = FastAPI()
@@ -10,25 +13,47 @@ def root():
 
 @app.get("/list_all_games")
 def get_all_games():
-    df = pd.read_csv(path)
     
-    return df.to_json()
+    df = create_csv(path)
+    
+    return df.to_dict(orient="records")
 
 @app.get("/list_all_unplayed_games")
 def get_unplayed_games():
-    df = pd.read_csv(path)
+    df = create_csv(path)
 
     unplayed = df[df['status'] == 'Unplayed']
 
-    return unplayed.to_json()
+    return unplayed.to_dict(orient="records")
 
 @app.get('/list_all_played_games')
 def get_played_games():
-    df = pd.read_csv(path)
+    df = create_csv(path)
 
     played = df[df["status"].str.casefold().isin(["finished", "playing"])]
     if not played.empty:
-        return played.to_json()
+        return played.to_dict(orient="records")
     else:
-        return {'empty'}
+        return {'Messge':'empty'}
 
+@app.get("/select_game")
+def select_rand_game():
+    df = create_csv(path)
+    selection = rand_selection(df)
+    if selection == 404:
+        return {"Message":"No games in game.csv add some"}
+    return {"Message":f"your game is {selection}"} 
+
+@app.post("/add_game")
+def add_game(game:Game):
+    df = pd.read_csv(path)
+    df = insert_csv(path,df,game)
+    return df.to_dict(orient="records")
+
+
+@app.post("/update_status")
+def update(name:str,status:str):
+    df = pd.read_csv(path)
+
+    df = update_status(path,name,df,status=status)
+    return df.to_dict(orient="records")
