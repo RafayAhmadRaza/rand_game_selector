@@ -1,3 +1,4 @@
+from fastapi import HTTPException
 from updater import update_status
 import pandas as pd
 import random
@@ -8,12 +9,16 @@ path = "games.csv"
 
 def rand_selection(df):
     if df.empty:
-        return 404
+        return 
     available_games = df[
         ~df["status"].str.casefold().isin(["finished", "playing"])
     ]
     if available_games.empty:
-        return "No eligible games found!"
+     raise HTTPException(
+        status_code=404,
+        detail="No more gamse"
+    )
+
         
 
     selection = random.randint(0,len(available_games)-1)
@@ -21,7 +26,7 @@ def rand_selection(df):
 
     df = update_status(path,available_games.iloc[selection]['name'],df,"Playing")
 
-    return available_games.iloc[selection]['name']
+    return available_games.iloc[selection]['name'],available_games.iloc[selection]['platform'],available_games.iloc[selection]['genre']
 
 def main():
     try:

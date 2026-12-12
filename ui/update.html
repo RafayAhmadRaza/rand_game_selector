@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Status</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Update Status Of Game</h1>
+    <label for="game">Select Game</label>
+    <select name="name" id="game" required>
+        <option value="">Choose a game</option>
+    </select>
+
+    <label for="status">
+        <select name="status" id="status" required>
+            <option value="Unplayed">Unplayed</option>
+            <option value="Playing">Playing</option>
+            <option value="Finished">Finished</option>
+        </select>
+    </label>
+
+    <button id='submit' type="submit">Update Status</button>
+    <p id="message"></p>
+    <script src="update.js"></script>
+</body>
+
+</html>

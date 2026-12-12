@@ -51,21 +51,19 @@ def get_played_games():
 @app.get("/select_game")
 def select_rand_game():
     df = create_csv(path)
-    selection = rand_selection(df)
-    if selection == 404:
-        return {"Message":"No games in game.csv add some"}
-    return {"Message":f"your game is {selection}"} 
+    name,plat,genre = rand_selection(df)
+    return {"name":name,"platform":plat,'genre':genre} 
 
 @app.post("/add_game")
 def add_game(game:Game):
-    df = pd.read_csv(path)
+    df = create_csv(path)
     df = insert_csv(path,df,game)
     return df.to_dict(orient="records")
 
 
 @app.post("/update_status")
 def update(name:str,status:str):
-    df = pd.read_csv(path)
+    df = create_csv(path)
 
     df = update_status(path,name,df,status=status)
     return df.to_dict(orient="records")
