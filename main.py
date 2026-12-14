@@ -48,11 +48,24 @@ def get_played_games():
     else:
         return {'Messge':'empty'}
 
+
+@app.get("/finished_games")
+def get_fin_game():
+    df=create_csv(path)
+    available_games = df[
+        df["status"].str.casefold().isin(["finished"])
+    ]
+
+
+
+    return available_games.to_dict(orient='records')
 @app.get("/select_game")
 def select_rand_game():
     df = create_csv(path)
     name,plat,genre = rand_selection(df)
     return {"name":name,"platform":plat,'genre':genre} 
+
+
 
 @app.post("/add_game")
 def add_game(game:Game):
@@ -61,9 +74,12 @@ def add_game(game:Game):
     return df.to_dict(orient="records")
 
 
+
+
 @app.post("/update_status")
 def update(name:str,status:str):
     df = create_csv(path)
 
     df = update_status(path,name,df,status=status)
     return df.to_dict(orient="records")
+
