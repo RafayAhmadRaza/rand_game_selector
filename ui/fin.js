@@ -1,7 +1,7 @@
 
 const game_container = document.getElementById('game-container');
 
-fetch("http://127.0.0.1:8810/finished_games")
+fetch("/finished_games")
     .then(response => response.json())
     .then(data => {
 

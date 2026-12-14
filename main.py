@@ -3,13 +3,14 @@ from selector import rand_selection
 from updater import update_status
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 
 from fastapi.middleware.cors import CORSMiddleware
 
 
 path = 'games.csv'
 app = FastAPI()
-
+app.mount("/ui",StaticFiles(directory='ui',html=True),name="ui")
 
 app.add_middleware(
     CORSMiddleware,

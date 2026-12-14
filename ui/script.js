@@ -4,7 +4,7 @@ const game_container = document.getElementById('game-container')
 function loadGames() {
 
 
-    fetch("http://127.0.0.1:8810/list_all_games")
+    fetch("/list_all_games")
         .then(response => response.json())
         .then(data => {
             game_container.innerHTML = ''

@@ -3,7 +3,7 @@ const p = document.getElementById('message')
 const btn = document.getElementById('Selection')
 
 function randSelection() {
-    fetch("http://127.0.0.1:8810/select_game")
+    fetch("/select_game")
         .then(response => {
             if (response.status === 404) {
                 throw new Error("No unplayed games available!");

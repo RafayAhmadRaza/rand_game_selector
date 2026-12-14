@@ -11,7 +11,7 @@ form.addEventListener('submit', function (event) {
 
     console.log(game);
 
-    fetch('http://127.0.0.1:8810/add_game', {
+    fetch('/add_game', {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
