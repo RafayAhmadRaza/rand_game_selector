@@ -27,7 +27,7 @@ function update_status() {
         status: gamestatus.value
     })
 
-    fetch(`http://127.0.0.1:8810/update_status?${params}`, {
+    fetch(`/update_status?${params}`, {
         method: "POST"
     }).then(
         response => {
