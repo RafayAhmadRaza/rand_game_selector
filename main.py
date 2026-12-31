@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 path = 'games.csv'
 app = FastAPI()
-app.mount("/ui",StaticFiles(directory='ui',html=True),name="ui")
+app.mount("/",StaticFiles(directory='ui',html=True),name="ui")
 
 app.add_middleware(
     CORSMiddleware,
@@ -20,7 +20,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/")
+@app.get("/root")
 def root():
     return {"Message":"Game Selector API is running!"}
 
