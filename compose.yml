@@ -1,0 +1,9 @@
+services:
+    rand-game:
+        container_name: "random_game_selector"
+        build: .
+        volumes:
+            - ./games.csv:/app/games.csv
+        ports:
+            - 8810:8810
+        restart: unless-stopped
